@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: avis
+
+  messages:
+    encoding: UTF-8
+
+  web:
+    locale: en
+  data:
+    mongodb:
+      username: admin
+      password: password
+      host: localhost
+      port: 27017
+      database: Gestion_Avis
+      authentication-database: admin
+
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            client-id: spring-client
+            client-secret: KPO4H2Ht2amz8wbSK53ZxeOjGqgHyoI2
+            scope: openid
+            authorization-grant-type: authorization_code
+            redirect-uri: "{baseUrl}/login/oauth2/code/{registrationId}"
+
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8081/realms/ENI
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8081/realms/ENI
+
+logging:
+  level:
+    org:
+      springframework:
+        security=DEBUG:
+        data:
+          mongodb:
+            core:
+              MongoTemplate: DEBUG
